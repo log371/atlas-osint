@@ -1,0 +1,9 @@
+# Données personnelles exportées depuis Atlas
+Atlas-perso-*.json
+/arf.json
+.env
+.env.*
+.DS_Store
+__pycache__/
+*.py[cod]
+node_modules/
