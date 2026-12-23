@@ -1,4 +1,6 @@
+  let previousFocus=null;
   function popup(title,body,aside=false,tag=''){
+    if(!modal.open)previousFocus=document.activeElement;
     const box=$('#box');
     modal.className=aside?'side':'';
     box.innerHTML=`<div class="modalTop"><div class="headings">${tag?`<div class="tag">${tag}</div>`:''}<h2 id="modalHeading">${esc(title)}</h2></div><button id="close" class="plain" aria-label="Fermer">${ico('x')}</button></div><div class="modalBody">${body}</div>`;
@@ -8,6 +10,13 @@
   function closeBox(){
     if(modal.open)modal.close();
     if(displayed){displayed=null;render(false);}
+    if(previousFocus && !previousFocus.isConnected && previousFocus.dataset?.item){
+      const key=previousFocus.dataset.item;
+      const region=tab==='map'?'#plot ':'#listing ';
+      const next=$$(region+'[data-item]').find(b=>b.dataset.item===key);
+      (next||$('#q')).focus({preventScroll:true});
+    }
+    previousFocus=null;
   }
   function detail(item){
     displayed=item;
@@ -110,13 +119,14 @@
     $('#export').onclick=exportPersonal;
     $('#raw').onclick=()=>download('arf.json',JSON.stringify(data.root,null,2));
     $('#import').onclick=()=>$('#load').click();
-    $('#load').onchange=async e=>{
+    const loadInput=$('#load');
+    loadInput.onchange=async e=>{
       const f=e.target.files[0];if(!f)return;
       e.target.value='';
       try{
         if(f.size>15000000)throw new Error('Fichier trop volumineux.');
         const incoming=Atlas.read(await f.text(),db);
-        if(!modal.open||!$('#load'))return;
+        if(!modal.open||$('#load')!==loadInput)return;
         popup('Restaurer cette sauvegarde ?',`<p>Le fichier « ${esc(f.name)} » contient ${stats(incoming)}.</p>
           <p>Il remplacera tes données actuelles sur ce navigateur (${stats(saved)}). Le catalogue d’origine restera intact.</p>
           <button class="secondary" id="export">${ico('save')}Exporter les données actuelles</button>
@@ -127,7 +137,32 @@
           saved=incoming;canWrite=true;const ok=save();sync();closeBox();navigate('map');
           toast(ok?'Sauvegarde restaurée':'Sauvegarde chargée en mémoire seulement');
         };
-      }catch{if($('.error'))$('.error').textContent='Fichier incompatible. Choisis une sauvegarde Atlas personnelle au format JSON (15 Mo maximum). Aucun changement effectué.';}
+      }catch{if(modal.open && $('#load')===loadInput && $('.error'))$('.error').textContent='Fichier incompatible. Choisis une sauvegarde Atlas personnelle au format JSON (15 Mo maximum). Aucun changement effectué.';}
+    };
+  }
+  function shareAtlas(){
+    // Partage l’accueil public, jamais le chemin local, les paramètres ou les données.
+    const address=new URL('/', $('link[rel=canonical]')?.href || location.origin).href;
+    popup('Partager Atlas',`<p>Ce lien ouvre le répertoire. Tes recherches, tes favoris et tes notes restent dans ce navigateur.</p>
+      <label for="publicURL" class="fine">Lien public</label>
+      <input id="publicURL" class="shareURL" dir="ltr" readonly value="${esc(address)}">
+      <button class="primary" id="copyShare">${ico('copy')}Copier le lien</button>
+      <span class="fine" id="shareState" role="status"></span>
+      <div class="origin"><h3>Utiliser Atlas hors ligne</h3>
+        <p>Ouvre le fichier téléchargé dans ton navigateur. Pour y retrouver tes notes, exporte-les séparément depuis « Données ».</p>
+        <a href="/telecharger/Atlas-OSINT.html" download="Atlas-OSINT.html">Télécharger Atlas OSINT (.html)</a>
+        <a href="https://github.com/log371/atlas-osint" rel="noopener noreferrer" target="_blank">Voir le projet sur GitHub</a>
+      </div>`);
+    const field=$('#publicURL'), state=$('#shareState');
+    field.onclick=()=>field.select();
+    $('#copyShare').onclick=async()=>{
+      try{
+        await navigator.clipboard.writeText(address);
+        state.textContent='Lien copié.';
+      }catch{
+        field.focus();field.select();
+        state.textContent='Copie le lien sélectionné avec le menu de ton appareil.';
+      }
     };
   }
   function help(){
@@ -137,6 +172,7 @@
       <p>Le catalogue et la recherche fonctionnent hors ligne. Les boutons d’ouverture lancent des sites externes dans un nouvel onglet. Aucun service tiers n’est chargé par Atlas.</p>
       <p>La carte reprend les ${fmt(data.rootCount)} fiches du catalogue. Le répertoire regroupe les adresses identiques. Les descriptions d’origine restent dans leur langue de publication. Les statuts ne sont pas contrôlés en direct.</p>
       <p>Pour conserver tes ajouts, favoris et notes, utilise <strong>Données</strong> puis <strong>Exporter mes données</strong>.</p>
-      <div class="origin"><h3>Sources et licence</h3><p>Adaptation indépendante de <a href="https://osintframework.com/" target="_blank" rel="noopener noreferrer">OSINT Framework</a> de Justin Nordine. <a href="https://github.com/lockfale/OSINT-Framework/tree/${data.revision}" target="_blank" rel="noopener noreferrer">Révision ${data.revision.slice(0,8)}</a> du ${data.version}.</p>
+      <div class="origin"><h3>Sources et licence</h3>
+      <p><a href="https://github.com/log371/atlas-osint" target="_blank" rel="noopener noreferrer">Atlas OSINT sur GitHub</a> · <a href="https://github.com/log371/atlas-osint/blob/main/LISEZ-MOI.md" target="_blank" rel="noopener noreferrer">Guide en français</a></p><p>Adaptation indépendante de <a href="https://osintframework.com/" target="_blank" rel="noopener noreferrer">OSINT Framework</a> de Justin Nordine. <a href="https://github.com/lockfale/OSINT-Framework/tree/${data.revision}" target="_blank" rel="noopener noreferrer">Révision ${data.revision.slice(0,8)}</a> du ${data.version}.</p>
       <details><summary>Licence MIT</summary><pre>${esc(data.license)}</pre></details></div>`);
   }

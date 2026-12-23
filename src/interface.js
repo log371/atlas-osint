@@ -52,6 +52,7 @@
   }
   function themeIcon(){
     const dark=document.documentElement.dataset.theme==='nuit';
+    $('#themeColor').setAttribute('content',dark?'#101824':'#ffffff');
     const button=$('#theme');
     button.innerHTML=ico(dark?'sun':'moon');
     button.title=dark?'Thème clair':'Thème sombre';
@@ -93,10 +94,17 @@
     const folder=selectedFolder();
     drawTrail(folder);
     const mobile=view.clientWidth<1040 || (folder && folder.children.length>42);
+    const expanded = !recenter && !folder ? $$('.mobileMap details').map(d=>d.open) : [];
     $('#zoom').hidden=mobile;
     $('#hint').innerHTML=mobile?numberOf(db.all.length,'fiche')+' · '+numberOf(db.cats.length,'rubrique'):
       ico('laptop')+(storageOK?'Catalogue local':'Session temporaire');
-    if(mobile){smallMap(folder);view.classList.remove('grab');if(recenter)view.scrollTop=0;return;}
+    if(mobile){
+      smallMap(folder);
+      if(expanded.length) $$('.mobileMap details').forEach((d,i)=>{d.open=!!expanded[i];});
+      view.classList.remove('grab');
+      if(recenter)view.scrollTop=0;
+      return;
+    }
     const w=Math.min(1700,view.clientWidth), mid=w/2;
     const n=folder?Math.ceil(folder.children.length/2):17;
     const h=Math.min(Math.max(view.clientHeight,folder?Math.max(260,n*35+16):540),990);

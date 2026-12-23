@@ -7,13 +7,17 @@
   };
   if(!/Mac|iPad|iPhone/.test(navigator.platform))$('#shortcut').textContent='Ctrl K';
   $('#home').onclick=()=>navigate('map');
+  if (typeof location !== 'undefined' && location.protocol === 'https:') {
+    $('#share').hidden=false;
+    $('#share').onclick=shareAtlas;
+  }
   $('#data').onclick=backup;
   $('#add').onclick=()=>editor();
   $('#mapHelp').onclick=$('#listHelp').onclick=help;
   $('#clear').onclick=()=>{q.value='';search();q.focus();};
   q.oninput=search;
   q.onkeydown=e=>{
-    if(e.key==='Enter'&&q.value.trim()&&matches.length){e.preventDefault();detail(matches[0]);}
+    if(e.key==='Enter'&&!e.isComposing&&q.value.trim()&&matches.length){e.preventDefault();detail(matches[0]);}
   };
   modal.addEventListener('cancel',e=>{e.preventDefault();closeBox();});
   modal.addEventListener('click',e=>{
@@ -22,7 +26,7 @@
     if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeBox();
   });
   document.addEventListener('keydown',e=>{
-    if(modal.open)return;
+    if(modal.open||e.isComposing)return;
     if((e.key.toLowerCase()==='k'&&(e.ctrlKey||e.metaKey))||(e.key==='/'&&e.target!==q)){
       e.preventDefault();q.focus();q.select();
     }else if(e.key==='Escape'){
@@ -54,7 +58,9 @@
     if(e.target.id==='filter')filter=e.target.value;
     else scope=e.target.value;
     prevTab=tab;
+    const filterId=e.target.id;
     listing();
+    $('#'+filterId)?.focus({preventScroll:true});
   };
   let drag=null;
   view.addEventListener('pointerdown',e=>{

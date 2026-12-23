@@ -7,3 +7,5 @@ Atlas-perso-*.json
 __pycache__/
 *.py[cod]
 node_modules/
+/.vercel/
+/site/

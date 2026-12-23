@@ -7,7 +7,9 @@
 <meta http-equiv="x-dns-prefetch-control" content="off">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
-<title>Atlas OSINT · Répertoire personnel</title>
+<title>Atlas OSINT · Répertoire de sources ouvertes</title>
+<meta name="description" content="Explore 1 171 fiches par thème, recherche une source et organise tes favoris. Interface en français, utilisable hors ligne.">
+<meta name="theme-color" content="#101824" id="themeColor">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111c29'/%3E%3Ccircle cx='16' cy='16' r='11' stroke='%2373e3cb' fill='none'/%3E%3Cpath d='M9 23L13 13L23 9L19 19Z' fill='%2373e3cb'/%3E%3C/svg%3E">
 <style>%%CSS%%</style>
 </head>
@@ -22,6 +24,7 @@
     <div class="finder"><i data-icon="search"></i><input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Rechercher un outil, un thème, un site…" aria-label="Rechercher dans le répertoire" maxlength="160"><kbd id="shortcut">⌘ K</kbd><button class="plain" id="clear" title="Effacer la recherche" aria-label="Effacer la recherche" hidden><i data-icon="x"></i></button></div>
     <div class="actions">
       <button id="theme" class="plain" title="Thème clair" aria-label="Thème clair"><i data-icon="sun"></i></button>
+      <button id="share" class="plain" hidden title="Partager Atlas" aria-label="Partager Atlas"><i data-icon="link"></i><span>Partager</span></button>
       <button id="data" class="plain" title="Sauvegarder et restaurer" aria-label="Sauvegarder et restaurer"><i data-icon="db"></i><span>Données</span></button>
       <button id="add" class="primary" aria-label="Ajouter une source"><i data-icon="plus"></i><span>Ajouter</span></button>
     </div>
@@ -36,7 +39,7 @@
   </nav>
 </header>
 <div id="warning" role="status" hidden></div>
-<main id="main">
+<main id="main" aria-label="Atlas OSINT">
   <section id="map" aria-label="Carte interactive des sources">
     <div id="trail" hidden></div>
     <div id="viewport"><div id="plot"></div></div>
@@ -56,7 +59,7 @@
 </main>
 <dialog id="modal" aria-labelledby="modalHeading"><div id="box"></div></dialog>
 <div id="toast" role="status" hidden></div>
-<noscript>Active JavaScript pour consulter le catalogue intégré.</noscript>
+<noscript><p>Active JavaScript pour explorer le catalogue. Tu peux aussi consulter le <a href="https://github.com/log371/atlas-osint" rel="noopener noreferrer" target="_blank">projet sur GitHub</a>.</p></noscript>
 <script id="dataSource" type="application/json">%%DATA%%</script>
 <script>%%CODE%%</script>
 </body></html>

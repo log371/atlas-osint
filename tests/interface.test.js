@@ -9,7 +9,7 @@ const vm=require('node:vm');
 const html=fs.readFileSync(path.join(__dirname,'../dist/Atlas-OSINT.html'),'utf8');
 const code=html.match(/<script>([\s\S]*?)<\/script>/)[1];
 const payload=html.match(/<script id="dataSource" type="application\/json">([\s\S]*?)<\/script>/)[1];
-function unit(width=1440,height=715,store=new Map()){
+function unit(width=1440,height=715,store=new Map(),extra={}){
   const stub=()=>({dataset:{},style:{},classList:{add(){},remove(){},toggle(){}},textContent:'',value:'',innerHTML:'',
     addEventListener(){},focus(){},select(){},setAttribute(){},removeAttribute(){},close(){this.open=false;},
     showModal(){this.open=true;},clientWidth:width,clientHeight:height});
@@ -25,7 +25,8 @@ function unit(width=1440,height=715,store=new Map()){
     },
     navigator:{platform:'MacIntel'},
     window:{addEventListener(){}},
-    localStorage:{getItem:k=>store.get(k),setItem:(k,v)=>store.set(k,v),removeItem:k=>store.delete(k)}
+    localStorage:{getItem:k=>store.get(k),setItem:(k,v)=>store.set(k,v),removeItem:k=>store.delete(k)},
+    ...extra
   };
   vm.runInNewContext(code,context,{timeout:3000});
   const click=(dataset,id)=>events.click({target:{closest:()=>({dataset,id})}});
@@ -97,4 +98,41 @@ test('Mode temporaire si le stockage est inaccessible',()=>{
   const u=unit(1200,650,{get(){throw new Error('Désactivé');}});
   assert.equal(u.el('#warning').hidden,false);
   assert.match(u.graph(),/Archives/);
+});
+
+test('Le partage exclut recherche, fragment, favoris et notes et privilégie le lien public',async()=>{
+  let copied;
+  const u=unit(390,680,new Map(),{
+    location:new URL('https://preview.example.org/prive?recherche=perso#secret'),
+    navigator:{platform:'Linux',clipboard:{async writeText(s){copied=s;}}}
+  });
+  u.el('link[rel=canonical]').href='https://atlas.example.org/';
+  const q=u.el('#q');
+  q.value='OpenStreetMap';q.oninput();
+  const key=u.el('#listing').innerHTML.match(/data-item="([^"]+)"/)[1];
+  u.click({item:key});u.click({star:key});
+  u.el('#note').oninput({target:{value:'Ma note confidentielle'}});
+  u.click({},'close');
+  assert.equal(u.el('#share').hidden,false);
+  u.el('#share').onclick();
+  assert.doesNotMatch(u.box(),/OpenStreetMap|preview\.example|confidentielle|secret|recherche=perso/);
+  assert.match(u.box(),/href="\/telecharger\/Atlas-OSINT.html"/);
+  await u.el('#copyShare').onclick();
+  assert.equal(copied,'https://atlas.example.org/');
+  assert.equal(u.el('#shareState').textContent,'Lien copié.');
+});
+test('Un navigateur sans accès au presse-papiers sélectionne l’adresse pour une copie manuelle',async()=>{
+  const u=unit(360,640,new Map(),{location:new URL('https://atlas.example.org/?test=123')});
+  let selected=false;
+  u.el('#publicURL').select=()=>{selected=true;};
+  u.el('#share').onclick();
+  assert.ok(u.box().includes('value="https://atlas.example.org/"'));
+  await u.el('#copyShare').onclick();
+  assert.equal(selected,true);
+  assert.match(u.el('#shareState').textContent,/Copie le lien sélectionné/);
+});
+test('Le fichier hors ligne ne propose jamais de partager son chemin local',()=>{
+  const u=unit(360,640,new Map(),{location:new URL('file:///documents/Atlas-OSINT.html')});
+  assert.match(html,/<button id="share"[^>]* hidden /);
+  assert.equal(u.el('#share').onclick,undefined);
 });

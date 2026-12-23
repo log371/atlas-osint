@@ -23,7 +23,7 @@
     const selected=folder?.parents?.[0]?.id || scope;
     const sub=folder?.parents?.length;
     const name=tabNames[tab];
-    $('#listTitle').innerHTML=`<h1>${name}</h1><span class="muted" aria-live="polite">${numberOf(matches.length,'résultat')}</span>${folder?.parents?`<button class="plain" data-folder="${folder.id}">${ico('map')} Sur la carte</button>`:''}`;
+    $('#listTitle').innerHTML=`<h1>${name}</h1><span class="muted" aria-live="polite">${numberOf(matches.length,'résultat')}</span>${folder?.parents?`<button class="plain" aria-label="Sur la carte" data-folder="${folder.id}">${ico('map')} Sur la carte</button>`:''}`;
     const filterNames=[['','Tous les accès'],['free','Gratuit'],['local','À installer'],['account','Inscription requise']];
     const subs=db.byFolder.get(selected);
     let list='';
@@ -88,6 +88,13 @@
     if(saved.stars.has(item.id))saved.stars.delete(item.id);
     else saved.stars.add(item.id);
     save();counters();
+    const active=document.activeElement;
+    const focused=active?.dataset?.star===item.key;
     if(modal.open && displayed) $('#favSlot').innerHTML=star(item);
     else render(false);
+    if(focused){
+      const area=modal.open?'#favSlot ':tab==='map'?'#plot ':'#listing ';
+      const target=$$(area+'[data-star]').find(b=>b.dataset.star===item.key);
+      (target||$('#q')).focus({preventScroll:true});
+    }
   }
