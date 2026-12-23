@@ -1,0 +1,47 @@
+{
+  "depot": "https://github.com/lockfale/OSINT-Framework",
+  "revision": "08720d5b594cb7513d7ec81f8e70c400375a85fc",
+  "date": "2026-10-23T01:51:43Z",
+  "fichiers": [
+    {
+      "path": "LICENSE",
+      "sha": "4e7d904ad8ef6b7487e931e415abacd36a1cd681",
+      "size": 1099
+    },
+    {
+      "path": "README.md",
+      "sha": "4606bcd1164daab39cf03c0ef2e728bcf407ab8b",
+      "size": 3792
+    },
+    {
+      "path": "public/arf.json",
+      "sha": "d6192ec713e4ac1145f5f5f3aae7130e8e55c145",
+      "size": 1117881
+    },
+    {
+      "path": "public/css/arf.css",
+      "sha": "2c524152ca1d91871cd559b68bcef0d3480b2c4b",
+      "size": 9287
+    },
+    {
+      "path": "public/css/panel.css",
+      "sha": "f623f761fa50d1c3efbe6a0adbb5fa3e3b05063a",
+      "size": 8778
+    },
+    {
+      "path": "public/index.html",
+      "sha": "c566702ee60b30bc678a199676c06ac2ccda28e6",
+      "size": 8186
+    },
+    {
+      "path": "public/js/arf.js",
+      "sha": "4b08769c4e41ba09525bd24d40cd0b93b876ee27",
+      "size": 30206
+    },
+    {
+      "path": "public/js/d3.min.js",
+      "sha": "33bb880268a5403d6aa21a12389470cebd66e512",
+      "size": 279706
+    }
+  ]
+}

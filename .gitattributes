@@ -1,0 +1,4 @@
+* text=auto eol=lf
+original/** -text
+dist/*.html -text linguist-generated=true
+original/public/** linguist-vendored=true

@@ -1,0 +1,47 @@
+[
+  ["Web et médias", "globe", "blue", [
+    ["Search Engines","Moteurs de recherche"],
+    ["Archives","Archives"],
+    ["Images / Videos / Docs","Images, vidéos et docs"],
+    ["Disinformation & Media Verification","Vérification des médias"],
+    ["Language Translation","Traduction"]
+  ]],
+  ["Identités", "user", "violet", [
+    ["Username","Pseudonymes"],
+    ["Email Address","Adresses e-mail"],
+    ["Telephone Numbers","Numéros de téléphone"],
+    ["People Search Engines","Annuaires de personnes"],
+    ["Social Networks","Réseaux sociaux"],
+    ["Dating","Sites de rencontre"]
+  ]],
+  ["Vie publique", "building", "amber", [
+    ["Business Records","Entreprises"],
+    ["Public Records","Registres publics"],
+    ["Compliance & Risk Intelligence","Conformité et risques"],
+    ["Transportation","Transports"],
+    ["Geolocation Tools / Maps","Cartes et géolocalisation"],
+    ["Classifieds","Petites annonces"]
+  ]],
+  ["Réseaux", "network", "teal", [
+    ["Domain Name","Noms de domaine"],
+    ["IP & MAC Address","Adresses IP et MAC"],
+    ["Cloud Infrastructure","Infrastructure cloud"],
+    ["Blockchain & Cryptocurrency","Blockchain et cryptos"],
+    ["Dark Web","Dark web"]
+  ]],
+  ["Numérique", "layers", "coral", [
+    ["Instant Messaging","Messageries instantanées"],
+    ["Online Communities","Communautés en ligne"],
+    ["Mobile OSINT","Applications mobiles"],
+    ["AI Tools","Intelligence artificielle"],
+    ["Tools","Boîte à outils"]
+  ]],
+  ["Sécurité", "shield", "green", [
+    ["Cyber Threat Intelligence","Veille sur les menaces"],
+    ["Malicious File Analysis","Fichiers malveillants"],
+    ["OpSec","Sécurité opérationnelle"],
+    ["Encoding / Decoding","Encodage et décodage"],
+    ["Documentation / Evidence Capture","Documentation et preuves"],
+    ["Training","Formations"]
+  ]]
+]
