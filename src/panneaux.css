@@ -113,7 +113,7 @@ textarea{resize:vertical;min-height:84px;display:block;line-height:1.55}
 }
 
 /* Partage, clavier et écrans étroits */
-.shareURL{color:var(--ink);background:var(--base);border:1px solid var(--rim);padding:11px;border-radius:8px;font:1rem/1.4 var(--mono);min-width:0;width:100%;margin-top:-9px}
+.shareURL{color:var(--ink);background:var(--base);border:1px solid var(--rim);padding:11px;border-radius:8px;font:inherit;font-size:1rem;line-height:1.4;min-width:0;min-height:0;width:100%;margin-top:-9px;resize:none;overflow-wrap:anywhere;field-sizing:content}
 #shareState:empty{display:none}
 #copyShare{min-height:44px}
 #shareState{margin-top:-8px;color:var(--accent)}

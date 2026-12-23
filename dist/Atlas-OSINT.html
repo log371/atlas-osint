@@ -2,7 +2,7 @@
 <html lang="fr" data-theme="nuit">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-/Ha5sKPbn8oF+wxVpK0z5HJKXT1R365eoJX+0fuF1Zc='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; object-src 'none'; frame-src 'none'; form-action 'none'; base-uri 'none'; worker-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-DkSerDU84iWeyyEuXvTQm2WWXTyVlt6kymowLPRmLXQ='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; object-src 'none'; frame-src 'none'; form-action 'none'; base-uri 'none'; worker-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="x-dns-prefetch-control" content="off">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -243,7 +243,7 @@ textarea{resize:vertical;min-height:84px;display:block;line-height:1.55}
 }
 
 /* Partage, clavier et écrans étroits */
-.shareURL{color:var(--ink);background:var(--base);border:1px solid var(--rim);padding:11px;border-radius:8px;font:1rem/1.4 var(--mono);min-width:0;width:100%;margin-top:-9px}
+.shareURL{color:var(--ink);background:var(--base);border:1px solid var(--rim);padding:11px;border-radius:8px;font:inherit;font-size:1rem;line-height:1.4;min-width:0;min-height:0;width:100%;margin-top:-9px;resize:none;overflow-wrap:anywhere;field-sizing:content}
 #shareState:empty{display:none}
 #copyShare{min-height:44px}
 #shareState{margin-top:-8px;color:var(--accent)}
@@ -317,7 +317,7 @@ noscript a{color:var(--accent)}
       <svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="20" cy="20" r="15.3"/><path d="M20 1v6m0 26v6M1 20h6m26 0h6"/></g><path fill="currentColor" fill-rule="evenodd" d="M30 10L23.5 23.5 10 30l6.5-13.5ZM20 17.6a2.4 2.4 0 1 0 .01 0Z"/></svg>
       <span>Atlas <b>OSINT</b></span>
     </button>
-    <div class="finder"><i data-icon="search"></i><input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Rechercher un outil, un thème, un site…" aria-label="Rechercher dans le répertoire" maxlength="160"><kbd id="shortcut">⌘ K</kbd><button class="plain" id="clear" title="Effacer la recherche" aria-label="Effacer la recherche" hidden><i data-icon="x"></i></button></div>
+    <div class="finder"><i data-icon="search"></i><input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Rechercher une source…" aria-label="Rechercher dans le répertoire" maxlength="160"><kbd id="shortcut">⌘ K</kbd><button class="plain" id="clear" title="Effacer la recherche" aria-label="Effacer la recherche" hidden><i data-icon="x"></i></button></div>
     <div class="actions">
       <button id="theme" class="plain" title="Thème clair" aria-label="Thème clair"><i data-icon="sun"></i></button>
       <button id="share" class="plain" hidden title="Partager Atlas" aria-label="Partager Atlas"><i data-icon="link"></i><span>Partager</span></button>
@@ -893,7 +893,7 @@ if (typeof module!=='undefined' && module.exports) module.exports=Atlas;
     const address=new URL('/', $('link[rel=canonical]')?.href || location.origin).href;
     popup('Partager Atlas',`<p>Ce lien ouvre le répertoire. Tes recherches, tes favoris et tes notes restent dans ce navigateur.</p>
       <label for="publicURL" class="fine">Lien public</label>
-      <input id="publicURL" class="shareURL" dir="ltr" readonly value="${esc(address)}">
+      <textarea id="publicURL" class="shareURL" dir="ltr" rows="2" readonly spellcheck="false">${esc(address)}</textarea>
       <button class="primary" id="copyShare">${ico('copy')}Copier le lien</button>
       <span class="fine" id="shareState" role="status"></span>
       <div class="origin"><h3>Utiliser Atlas hors ligne</h3>
@@ -917,9 +917,9 @@ if (typeof module!=='undefined' && module.exports) module.exports=Atlas;
     popup('Utiliser Atlas OSINT',`<p>Ouvre une rubrique pour explorer ses branches. Les pastilles pleines signalent un dossier, les cercles vides une fiche. Clique sur un thème ou au centre de la carte pour afficher la liste.</p>
       <p>Utilise <kbd>⌘ K</kbd> ou <kbd>Ctrl K</kbd> pour chercher dans la vue en cours. <kbd>Échap</kbd> ferme une fiche, efface la recherche ou remonte d’un niveau.</p>
       <h3>Fonctionnement local</h3>
-      <p>Le catalogue et la recherche fonctionnent hors ligne. Les boutons d’ouverture lancent des sites externes dans un nouvel onglet. Aucun service tiers n’est chargé par Atlas.</p>
+      <p>Le catalogue et la recherche fonctionnent dans ton navigateur. Pour utiliser Atlas hors ligne, télécharge le fichier HTML. Les sites référencés s’ouvrent dans un nouvel onglet et nécessitent une connexion.</p>
       <p>La carte reprend les ${fmt(data.rootCount)} fiches du catalogue. Le répertoire regroupe les adresses identiques. Les descriptions d’origine restent dans leur langue de publication. Les statuts ne sont pas contrôlés en direct.</p>
-      <p>Pour conserver tes ajouts, favoris et notes, utilise <strong>Données</strong> puis <strong>Exporter mes données</strong>.</p>
+      <p>Le site et le fichier téléchargé ont chacun leur propre stockage. Pour transférer tes ajouts, favoris et notes, utilise <strong>Données</strong> puis <strong>Exporter mes données</strong>. Garde cette sauvegarde privée, elle contient tes notes en clair.</p>
       <div class="origin"><h3>Sources et licence</h3>
       <p><a href="https://github.com/log371/atlas-osint" target="_blank" rel="noopener noreferrer">Atlas OSINT sur GitHub</a> · <a href="https://github.com/log371/atlas-osint/blob/main/LISEZ-MOI.md" target="_blank" rel="noopener noreferrer">Guide en français</a></p><p>Adaptation indépendante de <a href="https://osintframework.com/" target="_blank" rel="noopener noreferrer">OSINT Framework</a> de Justin Nordine. <a href="https://github.com/lockfale/OSINT-Framework/tree/${data.revision}" target="_blank" rel="noopener noreferrer">Révision ${data.revision.slice(0,8)}</a> du ${data.version}.</p>
       <details><summary>Licence MIT</summary><pre>${esc(data.license)}</pre></details></div>`);

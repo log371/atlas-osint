@@ -2,9 +2,15 @@
 
 Deux fichiers HTML autonomes pour consulter OSINT Framework. Le catalogue est embarqué dans chaque fichier. Aucun compte, serveur ou gestionnaire de paquets n’est nécessaire.
 
+## Utiliser le site ou le fichier
+
+Sur [atlas-osint-fr.vercel.app](https://atlas-osint-fr.vercel.app/), **Partager** donne le lien de l’accueil, le [fichier HTML autonome](https://atlas-osint-fr.vercel.app/telecharger/Atlas-OSINT.html) et le dépôt GitHub. La recherche et les données personnelles ne figurent pas dans le lien. La page en ligne nécessite une première connexion à Vercel. Pour une utilisation sans réseau, conserve le fichier téléchargé.
+
+Le site et le fichier téléchargé ont des espaces de stockage distincts. Utilise l’export et la restauration pour passer de l’un à l’autre.
+
 ## Démarrer
 
-1. Décompresse l’archive, puis ouvre **dist/Atlas-OSINT.html** dans ton navigateur. Tu peux aussi garder seulement ce fichier, dans un emplacement fixe.
+1. Si tu as téléchargé le projet en ZIP, décompresse l’archive, puis ouvre **dist/Atlas-OSINT.html** dans ton navigateur. Tu peux aussi garder seulement ce fichier, dans un emplacement fixe.
 2. Clique sur une rubrique pour descendre dans l’arbre. Clique sur un thème ou au centre pour afficher la liste. Sur petit écran, déplie les groupes.
 3. Cherche « Common Crawl » ou « géolocalisation ». La recherche tient compte de la vue et des filtres actifs. Reviens à la carte d’ensemble pour chercher partout.
 4. Ouvre une fiche. L’étoile l’ajoute à tes favoris. Ta note est enregistrée pendant la saisie.
@@ -50,11 +56,12 @@ La copie correspond à la [révision 08720d5b du 23 octobre 2026](https://github
 
 Le sous-dossier `original/` est une copie de référence des fichiers publics avec leur licence et leur README. Son index d’origine conserve les requêtes vers le serveur du projet. Pour un usage personnel hors ligne, utilise les versions de `dist/`. Le serveur distant, les comptes et les données de la communauté ne sont pas inclus.
 
-Pour reconstruire après une modification, lance ces commandes depuis le dossier qui contient ce guide. Python 3.9 ou plus récent suffit pour la construction. Node.js 20 ou plus récent sert uniquement aux tests.
+Pour reconstruire après une modification, lance ces commandes depuis le dossier qui contient ce guide. Python 3.9 ou plus récent suffit pour la construction. Node.js 20 ou plus récent sert aux tests et à l’assemblage du site.
 
 ```sh
 python3 build.py
 node --test tests/*.test.js
+node scripts/site.mjs
 ```
 
 Le script recalcule les empreintes des scripts intégrés. Modifie les sources dans `src/` puis reconstruis les HTML. Une modification directe du JavaScript dans un HTML compilé invaliderait sa politique de sécurité. Les tests comparent les fichiers d’origine à la révision indiquée et contrôlent les données, la recherche, la restauration et les fonctions d’interface avec des objets simulés. Ils ne mesurent pas la mise en page dans un navigateur.

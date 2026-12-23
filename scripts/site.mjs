@@ -1,14 +1,15 @@
 // Assemble le site à partir des fichiers déjà testés, sans dépendance ni requête réseau.
 import {mkdir, readFile, writeFile, copyFile} from 'node:fs/promises';
-import {fileURLToPath} from 'node:url';
+import {fileURLToPath, pathToFileURL} from 'node:url';
 import {join, resolve} from 'node:path';
-import {pathToFileURL} from 'node:url';
 
 const root = fileURLToPath(new URL('../',import.meta.url));
 export async function buildSite(output, host) {
   const at = path => join(output,path);
   const src = path => join(root,path);
   if(host && !/^[a-z0-9][a-z0-9.-]*[a-z0-9]$/i.test(host)) throw new Error('Domaine invalide');
+  // Vercel conserve le premier sous-domaine attribué, même après l’ajout de l’adresse publique.
+  if(host==='atlas-osint-five.vercel.app') host='atlas-osint-fr.vercel.app';
   const base = host ? 'https://'+host : '';
   const title = 'Atlas OSINT · Répertoire de sources ouvertes';
   const description = 'Une carte en français pour explorer 1 171 fiches, comparer les sources et garder ses notes en local. Disponible hors ligne.';
@@ -32,8 +33,8 @@ export async function buildSite(output, host) {
   await mkdir(at('telecharger'),{recursive:true});
   await mkdir(at('classique'),{recursive:true});
   const html = await readFile(src('dist/Atlas-OSINT.html'),'utf8');
-  if(!html.includes('</head>')) throw new Error('Page Atlas absente');
-  await writeFile(at('index.html'),html.replace('</head>',meta.join('\n')+'\n</head>'));
+  if(!html.includes('<style>')) throw new Error('Page Atlas absente');
+  await writeFile(at('index.html'),html.replace('<style>',meta.join('\n')+'\n<style>'));
   for(const name of ['Atlas-OSINT.html','OSINT-Framework.html']) {
     await copyFile(src('dist/'+name),at('telecharger/'+name));
   }

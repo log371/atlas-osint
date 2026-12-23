@@ -31,8 +31,9 @@ test('Le partage utilise le domaine public, avec une image de 1 200 × 630 et sa
   const {read}=await build(t);
   const online=read('index.html').toString();
   const offline=read('telecharger/Atlas-OSINT.html').toString();
-  assert.equal(online.slice(online.indexOf('</head>')),offline.slice(offline.indexOf('</head>')));
-  assert.ok(online.startsWith(offline.split('</head>')[0]));
+  assert.equal(online.slice(online.indexOf('<style>')),offline.slice(offline.indexOf('<style>')));
+  assert.ok(online.startsWith(offline.split('<style>')[0]));
+  assert.ok(online.indexOf('og:image')<4096);
   assert.ok(online.includes('<link rel="canonical" href="https://'+origin+'/">'));
   for(const key of ['og:image','twitter:image']){
     assert.ok(online.includes(key+'" content="https://'+origin+'/atlas.png"'));
@@ -55,4 +56,20 @@ test('Le serveur protège les pages et propose les fichiers hors ligne en télé
   assert.match(headers('/(.*)')['Content-Security-Policy'],/frame-ancestors 'none'/);
   assert.equal(headers('/telecharger/(.*)')['Content-Disposition'],'attachment');
   assert.equal(headers('/telecharger/(.*)')['X-Robots-Tag'],'noindex');
+});
+
+test('Le lien copié, l’aperçu et la redirection mènent à la même origine publique',async t=>{
+  const {buildSite}=await import('../scripts/site.mjs');
+  const {out,read}=await build(t);
+  const first='atlas-osint-five.vercel.app', target='atlas-osint-fr.vercel.app';
+  const rule=config.redirects.find(r=>r.has.some(h=>h.type==='host'&&new RegExp(h.value).test(first)));
+  assert.equal(rule.destination,'https://'+target+'/:path*');
+  assert.equal(new RegExp(rule.has[0].value).test(target),false);
+  for(const name of [first,target]){
+    await buildSite(out,name);
+    const head=read('index.html').toString().split('<style>')[0];
+    assert.ok(head.includes('<link rel="canonical" href="https://'+target+'/">'));
+    assert.ok(head.includes('og:image" content="https://'+target+'/atlas.png"'));
+    assert.ok(!head.includes(first));
+  }
 });

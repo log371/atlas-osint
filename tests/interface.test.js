@@ -126,7 +126,7 @@ test('Un navigateur sans accès au presse-papiers sélectionne l’adresse pour 
   let selected=false;
   u.el('#publicURL').select=()=>{selected=true;};
   u.el('#share').onclick();
-  assert.ok(u.box().includes('value="https://atlas.example.org/"'));
+  assert.ok(u.box().includes('>https://atlas.example.org/</textarea>'));
   await u.el('#copyShare').onclick();
   assert.equal(selected,true);
   assert.match(u.el('#shareState').textContent,/Copie le lien sélectionné/);

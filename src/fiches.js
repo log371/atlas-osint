@@ -145,7 +145,7 @@
     const address=new URL('/', $('link[rel=canonical]')?.href || location.origin).href;
     popup('Partager Atlas',`<p>Ce lien ouvre le répertoire. Tes recherches, tes favoris et tes notes restent dans ce navigateur.</p>
       <label for="publicURL" class="fine">Lien public</label>
-      <input id="publicURL" class="shareURL" dir="ltr" readonly value="${esc(address)}">
+      <textarea id="publicURL" class="shareURL" dir="ltr" rows="2" readonly spellcheck="false">${esc(address)}</textarea>
       <button class="primary" id="copyShare">${ico('copy')}Copier le lien</button>
       <span class="fine" id="shareState" role="status"></span>
       <div class="origin"><h3>Utiliser Atlas hors ligne</h3>
@@ -169,9 +169,9 @@
     popup('Utiliser Atlas OSINT',`<p>Ouvre une rubrique pour explorer ses branches. Les pastilles pleines signalent un dossier, les cercles vides une fiche. Clique sur un thème ou au centre de la carte pour afficher la liste.</p>
       <p>Utilise <kbd>⌘ K</kbd> ou <kbd>Ctrl K</kbd> pour chercher dans la vue en cours. <kbd>Échap</kbd> ferme une fiche, efface la recherche ou remonte d’un niveau.</p>
       <h3>Fonctionnement local</h3>
-      <p>Le catalogue et la recherche fonctionnent hors ligne. Les boutons d’ouverture lancent des sites externes dans un nouvel onglet. Aucun service tiers n’est chargé par Atlas.</p>
+      <p>Le catalogue et la recherche fonctionnent dans ton navigateur. Pour utiliser Atlas hors ligne, télécharge le fichier HTML. Les sites référencés s’ouvrent dans un nouvel onglet et nécessitent une connexion.</p>
       <p>La carte reprend les ${fmt(data.rootCount)} fiches du catalogue. Le répertoire regroupe les adresses identiques. Les descriptions d’origine restent dans leur langue de publication. Les statuts ne sont pas contrôlés en direct.</p>
-      <p>Pour conserver tes ajouts, favoris et notes, utilise <strong>Données</strong> puis <strong>Exporter mes données</strong>.</p>
+      <p>Le site et le fichier téléchargé ont chacun leur propre stockage. Pour transférer tes ajouts, favoris et notes, utilise <strong>Données</strong> puis <strong>Exporter mes données</strong>. Garde cette sauvegarde privée, elle contient tes notes en clair.</p>
       <div class="origin"><h3>Sources et licence</h3>
       <p><a href="https://github.com/log371/atlas-osint" target="_blank" rel="noopener noreferrer">Atlas OSINT sur GitHub</a> · <a href="https://github.com/log371/atlas-osint/blob/main/LISEZ-MOI.md" target="_blank" rel="noopener noreferrer">Guide en français</a></p><p>Adaptation indépendante de <a href="https://osintframework.com/" target="_blank" rel="noopener noreferrer">OSINT Framework</a> de Justin Nordine. <a href="https://github.com/lockfale/OSINT-Framework/tree/${data.revision}" target="_blank" rel="noopener noreferrer">Révision ${data.revision.slice(0,8)}</a> du ${data.version}.</p>
       <details><summary>Licence MIT</summary><pre>${esc(data.license)}</pre></details></div>`);
