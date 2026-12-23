@@ -59,7 +59,7 @@
       "has": [
         {
           "type": "host",
-          "value": "atlas-osint-five\\.vercel\\.app"
+          "value": "atlas-osint-five.vercel.app"
         }
       ],
       "destination": "https://atlas-osint-fr.vercel.app/:path*",

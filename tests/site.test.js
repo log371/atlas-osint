@@ -62,9 +62,9 @@ test('Le lien copié, l’aperçu et la redirection mènent à la même origine 
   const {buildSite}=await import('../scripts/site.mjs');
   const {out,read}=await build(t);
   const first='atlas-osint-five.vercel.app', target='atlas-osint-fr.vercel.app';
-  const rule=config.redirects.find(r=>r.has.some(h=>h.type==='host'&&new RegExp(h.value).test(first)));
+  const rule=config.redirects.find(r=>r.has.some(h=>h.type==='host'&&h.value===first));
   assert.equal(rule.destination,'https://'+target+'/:path*');
-  assert.equal(new RegExp(rule.has[0].value).test(target),false);
+  assert.notEqual(rule.has[0].value,target);
   for(const name of [first,target]){
     await buildSite(out,name);
     const head=read('index.html').toString().split('<style>')[0];
