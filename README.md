@@ -37,7 +37,7 @@ Modifie l’interface dans [`src/`](src/), puis reconstruis les deux pages. Le s
 
 ## Crédits
 
-[log371](https://github.com/log371) développe Atlas OSINT indépendamment du projet d’origine.
+Atlas OSINT est une adaptation indépendante d’OSINT Framework par [log371](https://github.com/log371). Les licences ci-dessous concernent chacune le composant indiqué.
 
 - [OSINT Framework](https://github.com/lockfale/OSINT-Framework) de Justin Nordine, [licence MIT](original/LICENSE). Les fichiers d’origine sont identifiés dans [`revision.json`](revision.json).
-- [D3](https://d3js.org/) de Mike Bostock, [licence ISC](LICENCE-D3.txt), pour la variante classique.
+- [D3](https://d3js.org/) de Mike Bostock, [licence ISC](third_party/d3/LICENSE), pour la variante classique.

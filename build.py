@@ -103,7 +103,7 @@ document.addEventListener("DOMContentLoaded", function(){
     meta += '<meta http-equiv="Content-Security-Policy" content="'+policy(scripts)+'">'
     html = html.replace('<meta charset="UTF-8">','<meta charset="UTF-8">'+meta)
     html = html.replace('<title>OSINT Framework</title>', '<title>OSINT Framework · Local</title>')
-    html = html.replace('</body>', '<!--\n'+license_up+'\nD3.js\n'+read(P/'LICENCE-D3.txt')+'\n-->\n</body>')
+    html = html.replace('</body>', '<!--\n'+license_up+'\nD3.js\n'+read(P/'third_party/d3/LICENSE')+'\n-->\n</body>')
     (OUT/'OSINT-Framework.html').write_text(html, encoding='utf-8')
 
 

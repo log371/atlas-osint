@@ -40,7 +40,7 @@ La copie correspond à la [révision 08720d5b du 23 octobre 2026](https://github
 | --- | --- |
 | `dist/` | Deux versions autonomes prêtes à ouvrir |
 | `original/public/` | Fichiers publics du site tels que récupérés, dont `arf.json` et D3 |
-| `original/LICENSE` et `LICENCE-D3.txt` | Mentions et licences de Justin Nordine et de Mike Bostock |
+| `original/LICENSE` et `third_party/d3/LICENSE` | Mentions et licences de Justin Nordine et de Mike Bostock |
 | `revision.json` | Révision source et identifiants Git des fichiers originaux |
 | `src/rubriques.json` et `src/fr.json` | Thèmes, rubriques et traductions |
 | `src/catalogue.js` | Index, recherche, validation des adresses et sauvegardes |
@@ -61,4 +61,4 @@ Le script recalcule les empreintes des scripts intégrés. Modifie les sources d
 
 ## Crédits
 
-OSINT Framework, Copyright (c) 2017 Justin Nordine, licence MIT dans `original/LICENSE`. D3 v7.9.0, Copyright 2010–2023 Mike Bostock, licence ISC dans `LICENCE-D3.txt`. Atlas est une adaptation personnelle indépendante.
+OSINT Framework, Copyright (c) 2017 Justin Nordine, licence MIT dans `original/LICENSE`. D3 v7.9.0, Copyright 2010–2023 Mike Bostock, licence ISC dans `third_party/d3/LICENSE`. Atlas est une adaptation personnelle indépendante.
